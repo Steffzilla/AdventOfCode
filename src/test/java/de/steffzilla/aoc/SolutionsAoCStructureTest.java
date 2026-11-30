@@ -29,7 +29,7 @@ public class SolutionsAoCStructureTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"2019, 25", "2020, 25", "2021, 25", "2022, 25", "2023, 25", "2024, 25", "2025, 12"})
+    @CsvSource({"2019, 25", "2020, 25", "2021, 25", "2022, 25", "2023, 25", "2024, 25", "2025, 12", "2026, 12"})
     public void testYearHasAllDays(String year, int numberOfDays) {
         JsonNode yearNode = root.at("/adventOfCode/" + year);
         assertEquals(numberOfDays, yearNode.size());
