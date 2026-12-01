@@ -15,14 +15,14 @@ public class Aoc2026_01Test {
 
     static final String DAY = "01";
 
-    //@Test
+    @Test
     public void testSolveExample() {
         Pair<String, String> solutions = Aoc2026_01.solve(Aoc2026_01.example.lines().toList());
-        assertEquals("x", solutions.getValue0());
-        assertEquals("x", solutions.getValue1());
+        assertEquals("186276", solutions.getValue0());
+        assertEquals("193050", solutions.getValue1());
     }
 
-    //@Test
+    @Test
     public void testSolvePuzzle() throws IOException {
         InputStream inputStream = getClass().getClassLoader().getResourceAsStream("solutionsAoC.json");
         ObjectMapper mapper = new ObjectMapper();

@@ -3,92 +3,81 @@ package de.steffzilla.aoc.y2026;
 import de.steffzilla.competitive.Utils;
 import de.steffzilla.competitive.Pair;
 
-import java.util.List;
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class Aoc2026_01 {
 
     private static final String DAY = "01";
     private static final String YEAR = "2026";
     public static final String BASEDIR = Utils.inputDir("AoC", YEAR);
-    public static final String FILENAME = "input"+YEAR+"_"+DAY+".txt";
-    //public static final String FILENAME = "sample"+YEAR+"_"+DAY+".txt";
+    public static final String FILENAME = "input" + YEAR + "_" + DAY + ".txt";
     public static final String PATH = BASEDIR + FILENAME;
 
     static final String example = """
-            x
-            y
+            57
+            57
+            55
+            57
+            76
+            78
+            57
+            45
+            43
+            78
+            43
+            76
+            43
+            78
+            57
+            45
+            57
+            76
+            43
+            43
+            76
             """;
 
-    public static void main(String[] args) {
-        System.out.println(DAY+".12."+YEAR);
+    static void main() {
+        System.out.println(DAY + ".12." + YEAR);
         //List<String> inputLines = example.lines().toList();
-        List<String> inputLines =
-                Utils.getStringList(PATH);
+        List<String> inputLines = Utils.getStringList(PATH);
 
         solve(inputLines);
     }
 
     static Pair<String, String> solve(List<String> inputLines) {
-        return new Pair<>(part1(inputLines), part2(inputLines));
+        Stream<Integer> intStream = inputLines.stream().map(Integer::parseInt);
+        Map<Integer, Long> map = intStream.collect(
+                Collectors.toMap(Function.identity(),
+                        (current) -> 1L,
+                        Long::sum));
+        return new Pair<>(part1(map), part2(map));
     }
 
-    private static String part1(List<String> inputLines) {
-        long count = 0;
-        for (String line : inputLines) {
+    private static String part1(Map<Integer, Long> map) {
+        long result = map.entrySet().stream()
+                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+                .limit(3)
+                .mapToLong(Map.Entry::getKey)
+                .reduce(1L, (a, b) -> a * b);
 
-        }
-        System.out.println("\nPart 1 > Result: " + count);
-        return String.valueOf(count);
+        System.out.println("\nPart 1 > Result: " + result);
+        return String.valueOf(result);
     }
 
 
+    private static String part2(Map<Integer, Long> map) {
+        long result = map.entrySet().stream()
+                .sorted(Map.Entry.comparingByValue())
+                .limit(3)
+                .mapToLong(Map.Entry::getKey)
+                .reduce(1L, (a, b) -> a * b);
 
-    private static String part2(List<String> inputLines) {
-        long count = 0;
-        for (String line : inputLines) {
-
-        }
-        System.out.println("\nPart 2 > Result: " + count);
-        return String.valueOf(count);
+        System.out.println("\nPart 2 > Result: " + result);
+        return String.valueOf(result);
     }
-
-    /*
-    Template for reading a maze graph
-    private static HashMap<Pair<Integer, Integer>, List<Pair<Integer, Integer>>> readMaze(List<String> inputLines) {
-        CharacterField charField = new CharacterField(inputLines);
-        Pair<Integer, Integer> startNode = null;
-        Pair<Integer, Integer> goalNode = null;
-
-        HashMap<Pair<Integer, Integer>, List<Pair<Integer, Integer>>> graph = new HashMap<>();
-        for (int y = 0; y < charField.getMaxY(); y++) {
-            for (int x = 0; x < charField.getMaxX(); x++) {
-                String letter = charField.getCharacterAt(x, y);
-                List<Pair<Integer, Integer>> neighbors = new ArrayList<>();
-                // check if start
-                if (START.equals(letter)) {
-                    startNode = new Pair<>(x, y);
-
-                    System.out.println("Start node: " + startNode);
-                }
-
-                if(charField.isContained(x, y - 1)) {
-                    //neighbors.add(new Pair<>(x, y-1));
-
-                }
-                if(charField.isContained(x, y + 1)) {
-                    //neighbors.add(new Pair<>(x, y + 1));
-                }
-                if(charField.isContained(x - 1, y)) {
-                    // neighbors.add(new Pair<>(x - 1, y));
-                }
-                if(charField.isContained(x + 1, y)) {
-                    ///neighbors.add(new Pair<>(x + 1, y));
-                }
-                graph.put(new Pair<>(x, y), neighbors);
-            }
-        }
-        return graph;
-    }
-    */
 
 }
