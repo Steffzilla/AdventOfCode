@@ -10,18 +10,11 @@ public class Aoc2026_02 {
     private static final String DAY = "02";
     private static final String YEAR = "2026";
     public static final String BASEDIR = Utils.inputDir("AoC", YEAR);
-    public static final String FILENAME = "input"+YEAR+"_"+DAY+".txt";
-    //public static final String FILENAME = "sample"+YEAR+"_"+DAY+".txt";
+    public static final String FILENAME = "input" + YEAR + "_" + DAY + ".txt";
     public static final String PATH = BASEDIR + FILENAME;
 
-    static final String example = """
-            x
-            y
-            """;
-
-    public static void main(String[] args) {
-        System.out.println(DAY+".12."+YEAR);
-        //List<String> inputLines = example.lines().toList();
+    static void main() {
+        System.out.println(DAY + ".12." + YEAR);
         List<String> inputLines =
                 Utils.getStringList(PATH);
 
@@ -33,62 +26,57 @@ public class Aoc2026_02 {
     }
 
     private static String part1(List<String> inputLines) {
-        long count = 0;
-        for (String line : inputLines) {
+        long count = navigate(inputLines.getFirst());
 
-        }
         System.out.println("\nPart 1 > Result: " + count);
         return String.valueOf(count);
     }
 
-
+    static long navigate(String program) {
+        String waypoints = "roygbv";
+        int currentPos = 0;
+        long result = 0;
+        for (int i = 0; i < program.length(); i++) {
+            String instruction = program.substring(i, i + 1);
+            int nextPos = waypoints.indexOf(instruction);
+            int distance = nextPos - currentPos;
+            result += distance > 0 ? distance : distance + waypoints.length();
+            currentPos = nextPos;
+        }
+        return result;
+    }
 
     private static String part2(List<String> inputLines) {
-        long count = 0;
-        for (String line : inputLines) {
+        String program = inputLines.getFirst();
+        String rearrangedProgram = sortProgram(program);
+        long count = navigate(rearrangedProgram);
 
-        }
         System.out.println("\nPart 2 > Result: " + count);
         return String.valueOf(count);
     }
 
-    /*
-    Template for reading a maze graph
-    private static HashMap<Pair<Integer, Integer>, List<Pair<Integer, Integer>>> readMaze(List<String> inputLines) {
-        CharacterField charField = new CharacterField(inputLines);
-        Pair<Integer, Integer> startNode = null;
-        Pair<Integer, Integer> goalNode = null;
-
-        HashMap<Pair<Integer, Integer>, List<Pair<Integer, Integer>>> graph = new HashMap<>();
-        for (int y = 0; y < charField.getMaxY(); y++) {
-            for (int x = 0; x < charField.getMaxX(); x++) {
-                String letter = charField.getCharacterAt(x, y);
-                List<Pair<Integer, Integer>> neighbors = new ArrayList<>();
-                // check if start
-                if (START.equals(letter)) {
-                    startNode = new Pair<>(x, y);
-
-                    System.out.println("Start node: " + startNode);
-                }
-
-                if(charField.isContained(x, y - 1)) {
-                    //neighbors.add(new Pair<>(x, y-1));
-
-                }
-                if(charField.isContained(x, y + 1)) {
-                    //neighbors.add(new Pair<>(x, y + 1));
-                }
-                if(charField.isContained(x - 1, y)) {
-                    // neighbors.add(new Pair<>(x - 1, y));
-                }
-                if(charField.isContained(x + 1, y)) {
-                    ///neighbors.add(new Pair<>(x + 1, y));
-                }
-                graph.put(new Pair<>(x, y), neighbors);
-            }
+    static String sortProgram(String program) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < Utils.countCharInString(program, 'r'); i++) {
+            sb.append("r");
         }
-        return graph;
+        for (int i = 0; i < Utils.countCharInString(program, 'v'); i++) {
+            sb.append("v");
+        }
+        for (int i = 0; i < Utils.countCharInString(program, 'b'); i++) {
+            sb.append("b");
+        }
+        for (int i = 0; i < Utils.countCharInString(program, 'g'); i++) {
+            sb.append("g");
+        }
+        for (int i = 0; i < Utils.countCharInString(program, 'y'); i++) {
+            sb.append("y");
+        }
+        for (int i = 0; i < Utils.countCharInString(program, 'o'); i++) {
+            sb.append("o");
+        }
+
+        return sb.toString();
     }
-    */
 
 }
