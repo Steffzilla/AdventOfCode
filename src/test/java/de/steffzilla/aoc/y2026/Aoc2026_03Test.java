@@ -15,14 +15,14 @@ public class Aoc2026_03Test {
 
     static final String DAY = "03";
 
-    //@Test
+    @Test
     public void testSolveExample() {
-        Pair<String, String> solutions = Aoc2026_03.solve(Aoc2026_03.example.lines().toList());
-        assertEquals("x", solutions.getValue0());
-        assertEquals("x", solutions.getValue1());
+        Pair<String, String> solutions = Aoc2026_03.solve(Aoc2026_03.example3_part1.lines().toList());
+        assertEquals("30", solutions.getValue0());
+        //assertEquals("x", solutions.getValue1());
     }
 
-    //@Test
+    @Test
     public void testSolvePuzzle() throws IOException {
         InputStream inputStream = getClass().getClassLoader().getResourceAsStream("solutionsAoC.json");
         ObjectMapper mapper = new ObjectMapper();
@@ -30,7 +30,7 @@ public class Aoc2026_03Test {
 
         Pair<String, String> solutions = Aoc2026_03.solve(Utils.getStringList(Aoc2026_03.PATH));
         assertEquals(root.at("/adventOfCode/2026/day" + DAY + "/part1").asText(), solutions.getValue0());
-        assertEquals(root.at("/adventOfCode/2026/day" + DAY + "/part2").asText(), solutions.getValue1());
+        //assertEquals(root.at("/adventOfCode/2026/day" + DAY + "/part2").asText(), solutions.getValue1());
     }
 
 }
