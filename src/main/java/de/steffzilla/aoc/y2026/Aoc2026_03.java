@@ -14,7 +14,6 @@ public class Aoc2026_03 {
     private static final String YEAR = "2026";
     public static final String BASEDIR = Utils.inputDir("AoC", YEAR);
     public static final String FILENAME = "input" + YEAR + "_" + DAY + ".txt";
-    //public static final String FILENAME = "sample"+YEAR+"_"+DAY+".txt";
     public static final String PATH = BASEDIR + FILENAME;
 
     static final String example = """
@@ -49,10 +48,20 @@ public class Aoc2026_03 {
             ...#.
             """;
 
+    static final String example2_part2 = """
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            """;
+
     static void main() {
         System.out.println(DAY + ".12." + YEAR);
-        List<String> inputLines = example1_part2.lines().toList();
-        //List<String> inputLines =
+        //List<String> inputLines = example1_part2.lines().toList();
+        List<String> inputLines =
         Utils.getStringList(PATH);
 
         solve(inputLines);
@@ -108,25 +117,26 @@ public class Aoc2026_03 {
         }
 
         for (Position treePos : trees) {
-            long maxSideLength = Math.min(fieldSize - treePos.x(), fieldSize - treePos.y());
+            // some coordinates will be outside, but that's ok
+            long maxSideLength = Math.max(fieldSize - treePos.x(), fieldSize - treePos.y());
             if (maxSideLength < 0 || maxSideLength > fieldSize) {
                 throw new IllegalStateException("Wrong maxSideLength: " + maxSideLength);
             }
+
             for (long sideLength = 1; sideLength < maxSideLength; sideLength++) {
                 if (isSquarePart1(treePos, sideLength, trees)) {
                     result++;
                 }
+                if (sideLength == 1) continue;
                 for (long sideLengthPart1 = 1; sideLengthPart1 < sideLength; sideLengthPart1++) {
                     long sideLengthPart2 = sideLength - sideLengthPart1;
                     if (sideLengthPart1 + sideLengthPart2 != sideLength) {
                         throw new IllegalStateException("Wrong side length: " + (sideLengthPart1 + sideLengthPart2) + " instead of " + sideLength);
                     }
-                    //Position two = new Position(treePos.x() + sideLength, treePos.y());
-                    //Position three = new Position(treePos.x(), treePos.y() + sideLength);
-                    //Position four = new Position(treePos.x() + sideLength, treePos.y() + sideLength);
-                    Position two = new Position(treePos.x() + sideLengthPart1 + sideLengthPart2 + sideLength, treePos.y() + sideLengthPart1);
-                    Position three = new Position(treePos.x(), treePos.y() + sideLength);
-                    Position four = new Position(treePos.x() + sideLength, treePos.y() + sideLength);
+                    Position two = new Position(treePos.x() + sideLengthPart1, treePos.y() + sideLengthPart2);
+                    Position three = new Position(two.x() - sideLengthPart2, two.y() + sideLengthPart1);
+                    Position four = new Position(three.x() - sideLengthPart1 , three.y() - sideLengthPart2);
+
                     if (trees.contains(two) && trees.contains(three) && trees.contains(four)) {
                         result++;
                     }
@@ -141,10 +151,7 @@ public class Aoc2026_03 {
         Position two = new Position(treePos.x() + sideLength, treePos.y());
         Position three = new Position(treePos.x(), treePos.y() + sideLength);
         Position four = new Position(treePos.x() + sideLength, treePos.y() + sideLength);
-        if (trees.contains(two) && trees.contains(three) && trees.contains(four)) {
-            return true;
-        }
-        return false;
+        return trees.contains(two) && trees.contains(three) && trees.contains(four);
     }
 
 }

@@ -19,7 +19,10 @@ public class Aoc2026_03Test {
     public void testSolveExample() {
         Pair<String, String> solutions = Aoc2026_03.solve(Aoc2026_03.example3_part1.lines().toList());
         assertEquals("30", solutions.getValue0());
-        //assertEquals("x", solutions.getValue1());
+        solutions = Aoc2026_03.solve(Aoc2026_03.example1_part2.lines().toList());
+        assertEquals("1", solutions.getValue1());
+        solutions = Aoc2026_03.solve(Aoc2026_03.example2_part2.lines().toList());
+        assertEquals("196", solutions.getValue1());
     }
 
     @Test
@@ -30,7 +33,7 @@ public class Aoc2026_03Test {
 
         Pair<String, String> solutions = Aoc2026_03.solve(Utils.getStringList(Aoc2026_03.PATH));
         assertEquals(root.at("/adventOfCode/2026/day" + DAY + "/part1").asText(), solutions.getValue0());
-        //assertEquals(root.at("/adventOfCode/2026/day" + DAY + "/part2").asText(), solutions.getValue1());
+        assertEquals(root.at("/adventOfCode/2026/day" + DAY + "/part2").asText(), solutions.getValue1());
     }
 
 }
