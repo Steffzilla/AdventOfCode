@@ -19,7 +19,7 @@ public class Aoc2026_0x {
             y
             """;
 
-    public static void main(String[] args) {
+    static void main() {
         System.out.println(DAY+".12."+YEAR);
         //List<String> inputLines = example.lines().toList();
         List<String> inputLines =
